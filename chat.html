@@ -1,0 +1,135 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>One Event</title>
+    <style>
+        *{
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    font-family: 'Poppins', sans-serif;
+}
+
+/* NAVBAR */
+.navbar {
+    width: 100%;
+    padding: 20px 40px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+}
+
+.whatsapp-btn {
+    background: #0DB146;
+    color: white;
+    padding: 10px 22px;
+    font-size: 16px;
+    border-radius: 8px;
+    text-decoration: none;
+    display: flex;
+    align-items: center;
+    gap: 10px;
+}
+
+.whatsapp-btn img {
+    width: 24px;
+}
+
+.menu {
+    list-style: none;
+    display: flex;
+    gap: 35px;
+    font-size: 16px;
+}
+
+.menu li {
+    cursor: pointer;
+}
+
+.download-btn {
+    background: #0DB146;
+    padding: 12px 28px;
+    color: white;
+    font-size: 16px;
+    border-radius: 10px;
+    text-decoration: none;
+}
+
+/* MAIN */
+.main {
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    height: 80vh;
+}
+
+.logo {
+    width: 350px;
+    margin-bottom: 60px;
+}
+.main p{
+    margin-top: 50px;
+}
+.download{
+    margin-top: 70px;
+    color: blue;
+}
+.chat-btn {
+    background: #0DB146;
+    padding: 15px 40px;
+    color: white;
+    text-decoration: none;
+    font-size: 18px;
+    border-radius: 30px;
+}
+
+/* RESPONSIVE */
+@media (max-width: 900px) {
+    .menu {
+        display: none;
+    }
+}
+
+    </style>
+</head>
+<body>
+
+<!-- NAVBAR -->
+<nav class="navbar">
+    <a class="whatsapp-btn" href="#">
+        <img src="https://upload.wikimedia.org/wikipedia/commons/6/6b/WhatsApp.svg" alt="WhatsApp">
+        WhatsApp
+    </a>
+
+    <ul class="menu">
+        <li>Features ▾</li>
+        <li>Privacy</li>
+        <li>Help Center</li>
+        <li>Blog</li>
+        <li>For Business</li>
+        <li>Apps</li>
+    </ul>
+
+    <a class="download-btn" href="#">Download</a>
+</nav>
+
+<!-- MAIN CONTENT -->
+<div class="main">
+    <a href="index.html">
+        <img src="logo.png" alt="One Event Logo" class="logo">
+    </a>
+
+    <a href="#" class="chat-btn">Continue With Chat</a>
+
+    <p>Don't have watsapp yet?</p>
+
+    <div class="download">
+        Download
+    </div>
+</div>
+
+</body>
+</html>

@@ -1,0 +1,719 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>One Event</title>
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+
+    <style>
+        body {
+            margin: 0;
+            font-family: 'Poppins', sans-serif;
+        }
+        .navbar {
+            width: 95%;
+            padding: 30px 90px;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            background: white;
+            top: 0;
+            z-index: 1000;
+        }
+
+        .logo {
+            display: flex;
+            flex-direction: column;
+            cursor: pointer;
+            line-height: 28px;
+        }
+
+      .logo img{
+            width: 150px;
+            height: 150px;
+        }
+
+        .nav-links {
+            display: flex;
+            align-items: center;
+            gap: 55px;
+        }
+
+        .nav-links a {
+            text-decoration: none;
+            font-size: 19px;
+            color: black;
+            font-weight: 500;
+        }
+
+        .nav-links a.active {
+            border-bottom: 3px solid black;
+            padding-bottom: 5px;
+        }
+        .hero {
+            background: url('supply.png')
+            no-repeat center center/cover;
+            height: 70vh;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            text-align: center;
+            padding-top: 120px;
+        }
+
+        .hero-title {
+            font-size: 50px;
+            font-weight: 700;
+            color: white;
+        }
+        @media (max-width: 768px) {
+            .navbar { padding: 15px 25px; }
+            .nav-links { display: none; }}
+            .dreams-section {
+    width: 100%;
+    padding: 40px 0;
+    display: flex;
+    justify-content: center;
+}
+.suppliers-section {
+    width: 100%;
+    text-align: center;
+    padding: 50px 0;
+}
+
+.suppliers-section h2 {
+    font-size: 32px;
+    font-weight: 700;
+    margin-bottom: 40px;
+}
+
+.suppliers-grid {
+    width: 90%;
+    margin: auto;
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 60px 40px; /* row-gap, column-gap */
+}
+
+.supplier-card {
+    text-align: center;
+}
+
+.supplier-card img {
+    width: 180px;
+    height: 180px;
+    border-radius: 50%;
+    object-fit: cover;
+    display: block;
+    margin: 0 auto 15px auto;
+}
+
+.supplier-card p {
+    font-size: 18px;
+    font-weight: 600;
+    line-height: 1.3;
+}
+/* Tablet: 2 per row */
+@media (max-width: 992px) {
+    .suppliers-grid {
+        grid-template-columns: repeat(2, 1fr);
+    }
+}
+
+/* Mobile: 1 per row */
+@media (max-width: 600px) {
+    .suppliers-grid {
+        grid-template-columns: repeat(1, 1fr);
+    }
+
+    .supplier-card img {
+        width: 150px;
+        height: 150px;
+    }
+
+    .supplier-card p {
+        font-size: 16px;
+    }
+}
+.popular-section {
+    width: 100%;
+    padding: 40px 40px;
+}
+
+.popular-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 25px;
+}
+
+.popular-header h2 {
+    font-size: 30px;
+    font-weight: 700;
+}
+
+.view-all {
+    font-size: 18px;
+    font-weight: 500;
+    text-decoration: none;
+    color: black;
+}
+
+.popular-grid {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 35px;
+}
+
+.p-card {
+    width: 100%;
+}
+
+.p-card img {
+    width: 100%;
+    height: 250px;
+    object-fit: cover;
+    border-radius: 12px;
+    margin-bottom: 12px;
+}
+
+.p-card h3 {
+    font-size: 22px;
+    font-weight: 600;
+    margin: 5px 0;
+}
+
+.p-card h4 {
+    font-size: 20px;
+    font-weight: 700;
+    margin: 0;
+}
+
+.rating {
+    font-size: 18px;
+    margin-top: 4px;
+    font-weight: 600;
+}
+
+.rating span {
+    color: #666;
+    font-weight: 400;
+}
+
+.pagination {
+    width: 100%;
+    text-align: center;
+    margin-top: 35px;
+}
+
+.pagination button {
+    padding: 8px 14px;
+    border-radius: 8px;
+    border: 1px solid #ccc;
+    background: #fff;
+    cursor: pointer;
+    margin: 0 4px;
+    font-size: 16px;
+}
+
+.pagination .active {
+    background: black;
+    color: white;
+    border-color: black;
+}
+/* Tablets: 2 per row */
+@media (max-width: 992px) {
+    .popular-grid {
+        grid-template-columns: repeat(2, 1fr);
+    }
+}
+
+/* Mobile: 1 per row */
+@media (max-width: 600px) {
+    .popular-grid {
+        grid-template-columns: repeat(1, 1fr);
+    }
+
+    .popular-header h2 {
+        font-size: 24px;
+    }
+
+    .view-all {
+        font-size: 16px;
+    }
+
+    .p-card img {
+        height: 220px;
+    }
+}
+
+
+.dreams-container {
+    width: 90%;
+    max-width: 1200px;
+    border: 2px solid black;
+    padding: 40px;
+    display: flex;
+    gap: 40px;
+    align-items: center;
+    background: #f5f5f5;
+}
+
+.dreams-image img {
+    width: 420px;
+    height: auto;
+    object-fit: cover;
+    border-radius: 4px;
+}
+
+.dreams-content {
+    flex: 1;
+}
+
+.dreams-content h2 {
+    font-size: 34px;
+    font-weight: 700;
+    margin-bottom: 20px;
+}
+
+.dreams-content p {
+    font-size: 20px;
+    color: #444;
+    line-height: 1.6;
+    margin-bottom: 30px;
+}
+
+.dreams-btn {
+    background: #c9c9c9;
+    padding: 14px 40px;
+    font-size: 20px;
+    border: none;
+    cursor: pointer;
+    border-radius: 6px;
+    width: 180px;
+}
+
+.dreams-btn:hover {
+    background: #b5b5b5;
+}
+
+@media (max-width: 992px) {
+    .dreams-container {
+        flex-direction: column;
+        text-align: center;
+    }
+
+    .dreams-image img {
+        width: 100%;
+    }
+}
+
+@media (max-width: 600px) {
+    .dreams-content h2 {
+        font-size: 26px;
+    }
+
+    .dreams-content p {
+        font-size: 16px;
+    }
+
+    .dreams-btn {
+        font-size: 18px;
+        width: 150px;
+    }
+}
+.footer {
+  background:#F5F5F5;
+  padding: 40px 20px 20px;
+}
+
+.footer-container {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  gap: 30px;
+}
+
+.footer-branding {
+  flex: 1 1 200px;
+}
+
+.logo {
+  font-size: 28px;
+  font-weight: bold;
+  cursor: pointer;
+  color:black;
+}
+
+.social-icons a {
+  margin-right: 10px;
+  display: inline-block;
+  width: 24px;
+  height: 24px;
+  fill: #fff;
+}
+
+.footer-section {
+  flex: 1 1 150px;
+}
+
+.footer-section h3 {
+  font-size: 18px;
+  margin-bottom: 10px;
+}
+
+.footer-section ul {
+  list-style: none;
+  padding: 0;
+}
+
+.footer-section ul li,
+.footer-section ul li a {
+  font-size: 14px;
+  color:black;
+  text-decoration: none;
+  margin-bottom: 6px;
+}
+
+.newsletter button {
+  margin-top: 10px;
+  padding: 8px 16px;
+  background:white;
+  border: none;
+  color:black;
+  cursor: pointer;
+  font-weight: bold;
+  border:4px solid gray;
+}
+
+.footer-bottom {
+  text-align: center;
+  margin-top: 30px;
+  font-size: 13px;
+  color:black;
+}
+
+.footer-bottom a {
+  color:black;
+  text-decoration: none;
+}
+
+
+
+
+ </style>
+</head>
+
+<body>
+
+    <!-- NAVBAR -->
+    <div class="navbar">
+        <div class="logo" onclick="goToPage('index.html')">
+            <img src="logo.png">
+        </div>
+
+        <div class="nav-links">
+            <a href="index.html" class="active">Home</a>
+            <a href="venue.html">Venue</a>
+            <a href="Suppliers.html">Suppliers</a>
+            <a href="Media.html">Media</a>
+            <a href="About.html">About</a>
+            <a href="Contact.html">Contact Us</a>
+            <a href="Login.html">Login</a>
+            <a href="Sign Up.html">Sign Up</a>
+        </div>
+    </div>
+
+    <div class="hero">
+        <div class="hero-title">Our Suppliers</div>
+
+    </div>
+    <section class="suppliers-section">
+    <h2>Suppliers Categories</h2>
+
+    <div class="suppliers-grid">
+        <div class="supplier-card">
+            <img src="photo.png" alt="Photographer">
+            <p>PHOTOGRAPHER /<br> VIDEOGRAPHER</p>
+        </div>
+
+        <div class="supplier-card">
+            <img src="deco.png" alt="Decorators">
+            <p>DECORATORS</p>
+        </div>
+
+        <div class="supplier-card">
+            <img src="venue planners.png" alt="Venue Planners">
+            <p>VENUE PLANNERS</p>
+        </div>
+
+        <div class="supplier-card">
+            <img src="choreo.png" alt="Choreographers">
+            <p>CHOREOGRAPHERS</p>
+        </div>
+
+        <div class="supplier-card">
+            <img src="makeup art.png" alt="Makeup Artist">
+            <p>MAKEUP ARTIST</p>
+        </div>
+
+        <div class="supplier-card">
+            <img src="barservice.png" alt="Bar Services">
+            <p>BAR SERVICES</p>
+        </div>
+
+        <div class="supplier-card">
+            <img src="designer.png" alt="Designers">
+            <p>DESIGNERS</p>
+        </div>
+    </div>
+</section>
+<section class="popular-section">
+    <div class="popular-header">
+        <h2>Popular Photographers / Videographers</h2>
+        <a href="#" class="view-all">View All (22)</a>
+    </div>
+
+    <div class="popular-grid">
+
+        <div class="p-card">
+            <img src="uio.png" alt="">
+            <h3>UIO Viedos</h3>
+            <h4>Chennai</h4>
+            <p class="rating">★★★★★ <span>5 (22)</span></p>
+        </div>
+
+        <div class="p-card">
+            <img src="qwe.png" alt="">
+            <h3>QWE Viedos</h3>
+            <h4>Chennai</h4>
+            <p class="rating">★★★★★ <span>5 (22)</span></p>
+        </div>
+
+        <div class="p-card">
+            <img src="xyz.png" alt="">
+            <h3>XYZ Viedos</h3>
+            <h4>Chennai</h4>
+            <p class="rating">★★★★★ <span>5 (22)</span></p>
+        </div>
+
+        <div class="p-card">
+            <img src="abc.png" alt="">
+            <h3>ABC Viedos</h3>
+            <h4>Chennai</h4>
+            <p class="rating">★★★★★ <span>5 (22)</span></p>
+        </div>
+
+    </div>
+
+    <div class="pagination">
+        <button>&laquo;</button>
+        <button class="active">1</button>
+        <button>2</button>
+        <button>3</button>
+        <button>&raquo;</button>
+    </div>
+</section>
+
+<section class="popular-section">
+    <div class="popular-header">
+        <h2>Trending Designers</h2>
+        <a href="#" class="view-all">View All (22)</a>
+    </div>
+
+    <div class="popular-grid">
+
+        <div class="p-card">
+            <img src="rty.png" alt="">
+            <h3>RTY Designers</h3>
+            <h4>Chennai</h4>
+            <p class="rating">★★★★★ <span>5 (22)</span></p>
+        </div>
+
+        <div class="p-card">
+            <img src="wer.png" alt="">
+            <h3>WER Designers</h3>
+            <h4>Chennai</h4>
+            <p class="rating">★★★★★ <span>5 (22)</span></p>
+        </div>
+
+        <div class="p-card">
+            <img src="sdf.png" alt="">
+            <h3>SDF Designers</h3>
+            <h4>Chennai</h4>
+            <p class="rating">★★★★★ <span>5 (22)</span></p>
+        </div>
+
+        <div class="p-card">
+            <img src="asv.png" alt="">
+            <h3>ASV Designers</h3>
+            <h4>Chennai</h4>
+            <p class="rating">★★★★★ <span>5 (22)</span></p>
+        </div>
+
+    </div>
+
+    <div class="pagination">
+        <button>&laquo;</button>
+        <button class="active">1</button>
+        <button>2</button>
+        <button>3</button>
+        <button>&raquo;</button>
+    </div>
+</section>
+
+<section class="popular-section">
+    <div class="popular-header">
+        <h2>Trending Choreographers</h2>
+        <a href="#" class="view-all">View All (22)</a>
+    </div>
+
+    <div class="popular-grid">
+
+        <div class="p-card">
+            <img src="mno.png" alt="">
+            <h3>MNO Dancers</h3>
+            <h4>Chennai</h4>
+            <p class="rating">★★★★★ <span>5 (22)</span></p>
+        </div>
+
+        <div class="p-card">
+            <img src="bhy.png" alt="">
+            <h3>BHO Dancers</h3>
+            <h4>Chennai</h4>
+            <p class="rating">★★★★★ <span>5 (22)</span></p>
+        </div>
+
+        <div class="p-card">
+            <img src="wdr.png" alt="">
+            <h3>WDR Dancers</h3>
+            <h4>Chennai</h4>
+            <p class="rating">★★★★★ <span>5 (22)</span></p>
+        </div>
+
+        <div class="p-card">
+            <img src="pqr.png" alt="">
+            <h3>PQR Dancers</h3>
+            <h4>Chennai</h4>
+            <p class="rating">★★★★★ <span>5 (22)</span></p>
+        </div>
+
+    </div>
+
+    <div class="pagination">
+        <button>&laquo;</button>
+        <button class="active">1</button>
+        <button>2</button>
+        <button>3</button>
+        <button>&raquo;</button>
+    </div>
+</section>
+
+
+
+
+    <section class="dreams-section">
+    <div class="dreams-container">
+        
+        <div class="dreams-image">
+            <img src="black.png" alt="Wedding Image">
+        </div>
+
+        <div class="dreams-content">
+            <h2>Yours Dreams, Our Dreams...</h2>
+
+            <p>
+                We love to hear from your precious users.For
+            </p>
+            <p>any feedback or queries simply write into</p>
+
+            <button class="dreams-btn" onclick="viewDreamsPage()">View</button>
+        </div>
+
+    </div>
+</section>
+<footer class="footer">
+  <div class="footer-container">
+    <div class="footer-branding">
+     <div class="logo" onclick="goToPage('index.html')">
+            <img src="logo.png">
+        </div>
+      <div class="social-icons">
+        <a href="#"><svg viewBox="0 0 24 24" fill="currentColor">
+  <path d="M22 12a10 10 0 1 0-11.5 9.9v-7h-2v-3h2v-2.3c0-2 1.2-3.1 3-3.1.9 0 1.8.1 1.8.1v2h-1c-1 0-1.3.6-1.3 1.2V12h2.2l-.4 3h-1.8v7A10 10 0 0 0 22 12z"/>
+</svg></a>
+        <a href="#"><svg viewBox="0 0 24 24" fill="currentColor">
+  <path d="M22.46 6c-.77.35-1.6.58-2.46.69a4.3 4.3 0 0 0 1.88-2.37 8.6 8.6 0 0 1-2.72 1.04 4.28 4.28 0 0 0-7.3 3.9A12.1 12.1 0 0 1 3.15 4.6a4.28 4.28 0 0 0 1.33 5.7 4.2 4.2 0 0 1-1.94-.54v.05a4.28 4.28 0 0 0 3.43 4.2 4.3 4.3 0 0 1-1.93.07 4.28 4.28 0 0 0 4 2.97A8.6 8.6 0 0 1 2 19.54a12.1 12.1 0 0 0 6.56 1.92c7.88 0 12.2-6.53 12.2-12.2v-.56A8.7 8.7 0 0 0 22.46 6z"/>
+</svg></a>
+        <a href="#"><svg viewBox="0 0 24 24" fill="currentColor">
+  <path d="M4.98 3.5A2.5 2.5 0 1 0 7.48 6 2.5 2.5 0 0 0 4.98 3.5zM3 8h4v12H3zm7 0h3.6v1.7h.1a4 4 0 0 1 3.6-2c3.9 0 4.6 2.6 4.6 6v6H17v-5.3c0-1.3 0-3-1.8-3s-2.1 1.4-2.1 2.9V20H10z"/>
+</svg></a>
+        <a href="#"><svg viewBox="0 0 24 24" fill="currentColor">
+  <path d="M7 2C4.2 2 2 4.2 2 7v10c0 2.8 2.2 5 5 5h10c2.8 0 5-2.2 5-5V7c0-2.8-2.2-5-5-5H7zm10 2c1.7 0 3 1.3 3 3v10c0 1.7-1.3 3-3 3H7c-1.7 0-3-1.3-3-3V7c0-1.7 1.3-3 3-3h10zm-5 3.5A4.5 4.5 0 1 0 16.5 12 4.5 4.5 0 0 0 12 7.5zm0 7.2a2.7 2.7 0 1 1 2.7-2.7 2.7 2.7 0 0 1-2.7 2.7zm4.8-7.9a1 1 0 1 1-1-1 1 1 0 0 1 1 1z"/>
+</svg>
+</a>
+      </div>
+    </div>
+ <div class="footer-section">
+      <h3>Venues</h3>
+      <ul>
+        <li>Chennai</li>
+        <li>Mumbai</li>
+        <li>Dubai</li>
+        <li>Delhi</li>
+        <li>Madurai</li>
+        <li>Kanniyakumari</li>
+      </ul>
+    </div>
+
+    <div class="footer-section">
+      <h3>Suppliers</h3>
+      <ul>
+        <li>Photographers</li>
+        <li>Decorators</li>
+        <li>Venues Planner</li>
+        <li>Choreographers</li>
+        <li>Designers</li>
+        <li>Makeup Artists</li>
+      </ul>
+    </div>
+
+    <div class="footer-section">
+      <h3>Quick Links</h3>
+      <ul>
+        <li><a href="#">About Us</a></li>
+        <li><a href="#">Careers</a></li>
+        <li><a href="#">Contact Us</a></li>
+        <li><a href="#">Privacy Policy</a></li>
+        <li><a href="#">Terms & Conditions</a></li>
+      </ul>
+    </div>
+
+    <div class="footer-section newsletter">
+      <h3>Newsletter</h3>
+      <p>Subscribe for media updates</p>
+      <button onclick="redirectTo('chat.html')">Live Chat</button>
+    </div>
+  </div>
+  <div class="footer-bottom">
+    <p>Made with love by <a href="https://thecreation.design" target="_blank">thecreation.design</a></p>
+  </div>
+</footer>
+
+
+<script>
+    function redirectTo(page) {
+  window.location.href = page;
+}
+
+</script>
+
+
+
+
+
+
+</body>
+</html>

@@ -1,0 +1,563 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>One Event</title>
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+
+    <style>
+        body {
+            margin: 0;
+            font-family: 'Poppins', sans-serif;
+        }
+        .navbar {
+            width: 95%;
+            padding: 30px 90px;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            background: white;
+            top: 0;
+            z-index: 1000;
+        }
+
+        .logo {
+            display: flex;
+            flex-direction: column;
+            cursor: pointer;
+            line-height: 28px;
+        }
+.logo img{
+            width: 150px;
+            height: 150px;
+        }
+
+        .nav-links {
+            display: flex;
+            align-items: center;
+            gap: 55px;
+        }
+
+        .nav-links a {
+            text-decoration: none;
+            font-size: 19px;
+            color: black;
+            font-weight: 500;
+        }
+
+        .nav-links a.active {
+            border-bottom: 3px solid black;
+            padding-bottom: 5px;
+        }
+        .hero {
+            background: url('beetel.png')
+            no-repeat center center/cover;
+            height: 70vh;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            text-align: center;
+            padding-top: 120px;
+        }
+
+        .hero-title {
+            font-size: 50px;
+            font-weight: 700;
+            color: white;
+        }
+        @media (max-width: 768px) {
+            .navbar { padding: 15px 25px; }
+            .nav-links { display: none; }}
+            .dreams-section {
+    width: 100%;
+    padding: 40px 0;
+    display: flex;
+    justify-content: center;
+}
+/* MAIN LAYOUT */
+.contact-section {
+    padding: 60px 40px;
+    width: 100%;
+    font-family: Arial, Helvetica, sans-serif;
+}
+
+.contact-container {
+    display: flex;
+    justify-content: space-between;
+    align-items: flex-start;
+    gap: 60px;
+}
+
+/* LEFT FORM */
+.contact-left {
+    width: 50%;
+}
+
+.contact-left h1 {
+    font-size: 48px;
+    font-weight: 700;
+    margin-bottom: 30px;
+}
+
+.contact-left label {
+    display: block;
+    font-size: 20px;
+    font-weight: 600;
+    margin: 20px 0 8px;
+}
+
+.contact-left input,
+.contact-left textarea {
+    width: 100%;
+    padding: 18px;
+    border: 2px solid #ddd;
+    border-radius: 10px;
+    font-size: 18px;
+    outline: none;
+}
+
+.contact-left textarea {
+    height: 150px;
+    resize: none;
+}
+
+.submit-btn {
+    margin-top: 25px;
+    padding: 15px 30px;
+    background: #c9c9c9;
+    color: #000;
+    font-size: 20px;
+    border: none;
+    border-radius: 10px;
+    cursor: pointer;
+    width: 100%;
+}
+
+/* RIGHT SIDE INFO */
+.contact-right {
+    width: 50%;
+}
+
+.section-block {
+    margin-bottom: 40px;
+}
+
+.contact-right h2 {
+    font-size: 32px;
+    font-weight: 700;
+    margin-bottom: 10px;
+}
+
+.contact-right p {
+    font-size: 18px;
+    line-height: 1.6;
+    color: #333;
+}
+
+.contact-right a {
+    color: black;
+    font-weight: 600;
+    text-decoration: underline;
+}
+
+/* RESPONSIVENESS */
+@media (max-width: 992px) {
+    .contact-container {
+        flex-direction: column;
+    }
+
+    .contact-left,
+    .contact-right {
+        width: 100%;
+    }
+}
+
+@media (max-width: 600px) {
+    .contact-section {
+        padding: 30px 20px;
+    }
+
+    .contact-left h1 {
+        font-size: 38px;
+    }
+
+    .contact-right h2 {
+        font-size: 26px;
+    }
+
+    .contact-right p,
+    .contact-left input,
+    .contact-left textarea {
+        font-size: 16px;
+    }
+}
+
+
+.dreams-container {
+    width: 90%;
+    max-width: 1200px;
+    border: 2px solid black;
+    padding: 40px;
+    display: flex;
+    gap: 40px;
+    align-items: center;
+    background: #f5f5f5;
+}
+
+.dreams-image img {
+    width: 420px;
+    height: auto;
+    object-fit: cover;
+    border-radius: 4px;
+}
+
+.dreams-content {
+    flex: 1;
+}
+
+.dreams-content h2 {
+    font-size: 34px;
+    font-weight: 700;
+    margin-bottom: 20px;
+}
+
+.dreams-content p {
+    font-size: 20px;
+    color: #444;
+    line-height: 1.6;
+    margin-bottom: 30px;
+}
+
+.dreams-btn {
+    background: #c9c9c9;
+    padding: 14px 40px;
+    font-size: 20px;
+    border: none;
+    cursor: pointer;
+    border-radius: 6px;
+    width: 180px;
+}
+
+.dreams-btn:hover {
+    background: #b5b5b5;
+}
+
+@media (max-width: 992px) {
+    .dreams-container {
+        flex-direction: column;
+        text-align: center;
+    }
+
+    .dreams-image img {
+        width: 100%;
+    }
+}
+
+@media (max-width: 600px) {
+    .dreams-content h2 {
+        font-size: 26px;
+    }
+
+    .dreams-content p {
+        font-size: 16px;
+    }
+
+    .dreams-btn {
+        font-size: 18px;
+        width: 150px;
+    }
+}
+.footer {
+  background:#F5F5F5;
+  padding: 40px 20px 20px;
+}
+
+.footer-container {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  gap: 30px;
+}
+
+.footer-branding {
+  flex: 1 1 200px;
+}
+
+.logo {
+  font-size: 28px;
+  font-weight: bold;
+  cursor: pointer;
+  color:black;
+}
+
+.social-icons a {
+  margin-right: 10px;
+  display: inline-block;
+  width: 24px;
+  height: 24px;
+  fill: #fff;
+}
+
+.footer-section {
+  flex: 1 1 150px;
+}
+
+.footer-section h3 {
+  font-size: 18px;
+  margin-bottom: 10px;
+}
+
+.footer-section ul {
+  list-style: none;
+  padding: 0;
+}
+
+.footer-section ul li,
+.footer-section ul li a {
+  font-size: 14px;
+  color:black;
+  text-decoration: none;
+  margin-bottom: 6px;
+}
+
+.newsletter button {
+  margin-top: 10px;
+  padding: 8px 16px;
+  background:white;
+  border: none;
+  color:black;
+  cursor: pointer;
+  font-weight: bold;
+  border:4px solid gray;
+}
+
+.footer-bottom {
+  text-align: center;
+  margin-top: 30px;
+  font-size: 13px;
+  color:black;
+}
+
+.footer-bottom a {
+  color:black;
+  text-decoration: none;
+}
+
+
+
+
+ </style>
+</head>
+
+<body>
+
+    <!-- NAVBAR -->
+    <div class="navbar">
+        <div class="logo" onclick="goToPage('index.html')">
+           <img src="logo.png">
+        </div>
+
+        <div class="nav-links">
+            <a href="index.html" class="active">Home</a>
+            <a href="venue.html">Venue</a>
+            <a href="Suppliers.html">Suppliers</a>
+            <a href="Media.html">Media</a>
+            <a href="About.html">About</a>
+            <a href="Contact.html">Contact Us</a>
+            <a href="Login.html">Login</a>
+            <a href="Sign Up.html">Sign Up</a>
+        </div>
+    </div>
+
+    <!-- HERO SECTION -->
+    <div class="hero">
+        <div class="hero-title">We bring dream weddings to life!</div>
+
+    </div>
+    <section class="contact-section">
+    <div class="contact-container">
+
+        <!-- LEFT FORM SECTION -->
+        <div class="contact-left">
+            <h1>Say Hello!</h1>
+
+            <label>Full Name</label>
+            <input type="text" placeholder="Enter Name">
+
+            <label>Contact Number</label>
+            <input type="text" placeholder="Contact Number">
+
+            <label>Email Address</label>
+            <input type="email" placeholder="Email Address">
+
+            <label>Message</label>
+            <textarea placeholder="Enter Your Message"></textarea>
+
+            <button class="submit-btn">Submit</button>
+        </div>
+
+        <!-- RIGHT INFORMATION TEXT -->
+        <div class="contact-right">
+
+            <div class="section-block">
+                <h2>Vendors</h2>
+                <p>
+                    If you are a registered vendor or a business looking to 
+                    promote your brand on our portal, please send in your 
+                    queries at 
+                    <a href="#">vendors@comany.com</a>
+                </p>
+            </div>
+
+            <div class="section-block">
+                <h2>Marketing Collaborations</h2>
+                <p>
+                    For brand collaborations – sponsored content, social media 
+                    activations etc., please write into 
+                    <a href="#">partnerships@comany.com</a>
+                </p>
+            </div>
+
+            <div class="section-block">
+                <h2>Wedding Submissions</h2>
+                <p>
+                    &lt;Company Name&gt; features weddings across cultures, 
+                    styles and budgets. To submit your wedding, kindly 
+                    email us 15–20 photos at 
+                    <a href="#">submissions@comany.com</a>
+                </p>
+            </div>
+
+            <!-- NEW SECTIONS ADDED BELOW EXACTLY AS YOUR IMAGE -->
+
+            <div class="section-block">
+                <h2>Careers</h2>
+                <p>
+                    We are a team of passionate young minds looking to 
+                    reinvent the wedding space. Please check our careers 
+                    page for current openings and email us at 
+                    <a href="#">hr@comany.com</a>
+                </p>
+            </div>
+
+            <div class="section-block">
+                <h2>Customers</h2>
+                <p>
+                    We love to hear from our precious users. For any 
+                    feedback or queries simply write in to 
+                    <a href="#">info@comany.com</a>
+                </p>
+            </div>
+
+        </div>
+
+    </div>
+</section>
+
+
+
+    <section class="dreams-section">
+    <div class="dreams-container">
+        
+        <div class="dreams-image">
+            <img src="white.png" alt="Wedding Image">
+        </div>
+
+        <div class="dreams-content">
+            <h2>Yours Dreams, Our Dreams...</h2>
+
+            <p>
+                We love to hear from your precious users.For
+            </p>
+            <p>any feedback or queries simply write into</p>
+
+            <button class="dreams-btn" onclick="viewDreamsPage()">View</button>
+        </div>
+
+    </div>
+</section>
+<footer class="footer">
+  <div class="footer-container">
+    <div class="footer-branding">
+     <div class="logo" onclick="goToPage('index.html')">
+           <img src="logo.png">
+        </div>
+      <div class="social-icons">
+        <a href="#"><svg viewBox="0 0 24 24" fill="currentColor">
+  <path d="M22 12a10 10 0 1 0-11.5 9.9v-7h-2v-3h2v-2.3c0-2 1.2-3.1 3-3.1.9 0 1.8.1 1.8.1v2h-1c-1 0-1.3.6-1.3 1.2V12h2.2l-.4 3h-1.8v7A10 10 0 0 0 22 12z"/>
+</svg></a>
+        <a href="#"><svg viewBox="0 0 24 24" fill="currentColor">
+  <path d="M22.46 6c-.77.35-1.6.58-2.46.69a4.3 4.3 0 0 0 1.88-2.37 8.6 8.6 0 0 1-2.72 1.04 4.28 4.28 0 0 0-7.3 3.9A12.1 12.1 0 0 1 3.15 4.6a4.28 4.28 0 0 0 1.33 5.7 4.2 4.2 0 0 1-1.94-.54v.05a4.28 4.28 0 0 0 3.43 4.2 4.3 4.3 0 0 1-1.93.07 4.28 4.28 0 0 0 4 2.97A8.6 8.6 0 0 1 2 19.54a12.1 12.1 0 0 0 6.56 1.92c7.88 0 12.2-6.53 12.2-12.2v-.56A8.7 8.7 0 0 0 22.46 6z"/>
+</svg></a>
+        <a href="#"><svg viewBox="0 0 24 24" fill="currentColor">
+  <path d="M4.98 3.5A2.5 2.5 0 1 0 7.48 6 2.5 2.5 0 0 0 4.98 3.5zM3 8h4v12H3zm7 0h3.6v1.7h.1a4 4 0 0 1 3.6-2c3.9 0 4.6 2.6 4.6 6v6H17v-5.3c0-1.3 0-3-1.8-3s-2.1 1.4-2.1 2.9V20H10z"/>
+</svg></a>
+        <a href="#"><svg viewBox="0 0 24 24" fill="currentColor">
+  <path d="M7 2C4.2 2 2 4.2 2 7v10c0 2.8 2.2 5 5 5h10c2.8 0 5-2.2 5-5V7c0-2.8-2.2-5-5-5H7zm10 2c1.7 0 3 1.3 3 3v10c0 1.7-1.3 3-3 3H7c-1.7 0-3-1.3-3-3V7c0-1.7 1.3-3 3-3h10zm-5 3.5A4.5 4.5 0 1 0 16.5 12 4.5 4.5 0 0 0 12 7.5zm0 7.2a2.7 2.7 0 1 1 2.7-2.7 2.7 2.7 0 0 1-2.7 2.7zm4.8-7.9a1 1 0 1 1-1-1 1 1 0 0 1 1 1z"/>
+</svg>
+</a>
+      </div>
+    </div>
+ <div class="footer-section">
+      <h3>Venues</h3>
+      <ul>
+        <li>Chennai</li>
+        <li>Mumbai</li>
+        <li>Dubai</li>
+        <li>Delhi</li>
+        <li>Madurai</li>
+        <li>Kanniyakumari</li>
+      </ul>
+    </div>
+
+    <div class="footer-section">
+      <h3>Suppliers</h3>
+      <ul>
+        <li>Photographers</li>
+        <li>Decorators</li>
+        <li>Venues Planner</li>
+        <li>Choreographers</li>
+        <li>Designers</li>
+        <li>Makeup Artists</li>
+      </ul>
+    </div>
+
+    <div class="footer-section">
+      <h3>Quick Links</h3>
+      <ul>
+        <li><a href="#">About Us</a></li>
+        <li><a href="#">Careers</a></li>
+        <li><a href="#">Contact Us</a></li>
+        <li><a href="#">Privacy Policy</a></li>
+        <li><a href="#">Terms & Conditions</a></li>
+      </ul>
+    </div>
+
+    <div class="footer-section newsletter">
+      <h3>Newsletter</h3>
+      <p>Subscribe for media updates</p>
+      <button onclick="redirectTo('chat.html')">Live Chat</button>
+    </div>
+  </div>
+  <div class="footer-bottom">
+    <p>Made with love by <a href="https://thecreation.design" target="_blank">thecreation.design</a></p>
+  </div>
+</footer>
+
+
+<script>
+    function redirectTo(page) {
+  window.location.href = page;
+}
+
+</script>
+
+
+
+
+
+
+</body>
+</html>
